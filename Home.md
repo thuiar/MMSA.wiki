@@ -30,9 +30,17 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   # run LMF on MOSI with default hyper parameters
   MMSA_run('lmf', 'mosi', seeds=[1111, 1112, 1113], gpu_ids=[0])
 
-  # tune TFN on MOSEI with default hyper parameter range
-  MMSA_run('tfn', 'mosei', seeds=[1111], gpu_ids=[1])
+  # tune Self_mm on MOSEI with default hyper parameter range
+  MMSA_run('self_mm', 'mosei', seeds=[1111], gpu_ids=[1])
 
+  # run TFN on SIMS with altered config
+  config = get_config_regression('tfn', 'mosi')
+  config['post_fusion_dim'] = 32
+  config['featurePath'] = '~/feature.pkl'
+  MMSA_run('tfn', 'mosi', config=config, seeds=[1111])
+
+  # run MTFN on SIMS with custom config file
+  MMSA_run('mtfn', 'sims', config_file='./config.json')
   ```
 
 - For more detailed usage, please refer to [this page]().
@@ -47,7 +55,9 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   $ python -m MMSA -h
 
   # train & test LMF on MOSI with default parameters
-  $ python -m MMSA
+  $ python -m MMSA -d mosi -m lmf -s 1111
+
+  # train & test 
   ```
 
 - For more detailed usage, please refer to [this page]().
@@ -77,7 +87,8 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
 MMSA currently supports MOSI, MOSEI, and CH-SIMS dataset. Use the following links to download raw videos, feature files and label files. You don't need to download raw videos if you're not planning to run end-to-end tasks. 
 
 - All files: [BaiduYun Disk](https://pan.baidu.com/s/1F2CgPCeG4eI6nmrRwp4ESA?pwd=7ppk)
-- Feature and label files only: [Google Drive](https://drive.google.com/drive/folders/1E5kojBirtd5VbfHsFp6FYWkQunk73Nsv?usp=sharing)
+- Feature and label files only: [Google Drive](https://drive.google.com/drive/folders/12M5AeBnpjVzeNIcLromJRDq_-jNg0vHY?usp=sharing)
+- MOSEI unaligned_50.pkl: [Google Drive](https://drive.google.com/drive/folders/19Nurt_SbWbmZqXgLFepaWOGQOgxlSv_C?usp=sharing)
 
 SHA-256 for feature files:
 
