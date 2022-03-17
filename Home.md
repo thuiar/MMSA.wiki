@@ -10,7 +10,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
 ### Features
 
 - Train, test and compare multiple MSA models in a unified framework.
-- Supports [14]() MSA models, including recent works.
+- Supports [14](#3-supported-msa-models) MSA models, including recent works.
 - Supports 3 MSA datasets: [MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [MOSEI](https://aclanthology.org/P18-1208.pdf), and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/).
 - Easy to use, provides Python APIs and commandline tools.
 - Experiment with fully customized multimodal features extracted by [MMSA-FET](https://github.com/thuiar/MMSA-FET) toolkit.
