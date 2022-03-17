@@ -7,7 +7,7 @@
 
 MMSA is a unified framework for Multimodal Sentiment Analysis.
 
-## Features
+### Features
 
 - Train, test and compare multiple MSA models in a unified framework.
 - Supports [14]() MSA models, including recent works.
@@ -15,11 +15,11 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
 - Easy to use, provides Python APIs and commandline tools.
 - Experiment with fully customized multimodal features extracted by [MMSA-FET](https://github.com/thuiar/MMSA-FET) toolkit.
 
-## Get Started
+## 1. Get Started
 
 > **Note:** From version 2.0, we packaged the project and uploaded it to PyPI in the hope of making it easier to use. If you don't like the new structure, you can always switch back to `v_1.0` branch. 
 
-### 1. Use Python API
+### 1.1 Use Python API
 
 - Run `pip install MMSA` in your python virtual environment.
 - Import and use in any python file:
@@ -45,7 +45,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
 
 - For more detailed usage, please refer to [this page]().
 
-### 2. Use Commandline Tool
+### 1.2 Use Commandline Tool
 
 - Run `pip install MMSA` in your python virtual environment.
 - Use from command line:
@@ -55,14 +55,18 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   $ python -m MMSA -h
 
   # train & test LMF on MOSI with default parameters
-  $ python -m MMSA -d mosi -m lmf -s 1111
+  $ python -m MMSA -d mosi -m lmf -s 1111 -s 1112
 
-  # train & test 
+  # tune 50 times of TFN on MOSEI with custom config file & custom save dir
+  $ python -m MMSA -d mosei -m tfn -t -tt 30 --model-save-dir ./models --res-save-dir ./results
+
+  # train & test self_mm on SIMS with custom audio features & use gpu2
+  $ python -m MMSA -d sims -m self_mm -Fa ./Features/Feature-A.pkl --gpu-ids 2
   ```
 
 - For more detailed usage, please refer to [this page]().
 
-### 3. Clone & Edit the Code
+### 1.3 Clone & Edit the Code
 
 - Clone this repo and install requirements.
   ```bash
@@ -82,7 +86,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   ```
 - If you'd rather run the code without installation(like in v_1.0), please refer to [this page]().
 
-## Datasets
+## 2. Datasets
 
 MMSA currently supports MOSI, MOSEI, and CH-SIMS dataset. Use the following links to download raw videos, feature files and label files. You don't need to download raw videos if you're not planning to run end-to-end tasks. 
 
@@ -127,7 +131,7 @@ MMSA uses feature files that are organized as follows:
 > **Note:** If you wish to extract customized multimodal features, please try out our [MMSA-FET](https://github.com/thuiar/MMSA-FET)
 
 
-## Supported MSA Models
+## 3. Supported MSA Models
 
 |    Type     |                   Model Name                   |                                          From                                          |
 | :---------: | :--------------------------------------------: | :------------------------------------------------------------------------------------: |
@@ -146,11 +150,11 @@ MMSA uses feature files that are organized as follows:
 | Multi-Task  |        [MLMF](models/multiTask/MLMF.py)        |                         [MMSA](https://github.com/thuiar/MMSA)                         |
 | Multi-Task  |     [SELF_MM](models/multiTask/SELF_MM.py)     |                      [Self-MM](https://github.com/thuiar/Self-MM)                      |
 
-## Results
+## 4. Results
 
-> Baseline results are reported in [results/result-stat.md](results/result-stat.md)
+Baseline results are reported in [results/result-stat.md](results/result-stat.md)
 
-## Paper
+## 5. Citation
 
 - [CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotations of Modality](https://www.aclweb.org/anthology/2020.acl-main.343/)
 - [Learning Modality-Specific Representations with Self-Supervised Multi-Task Learning for Multimodal Sentiment Analysis](https://arxiv.org/abs/2102.04830)
