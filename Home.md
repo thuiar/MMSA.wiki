@@ -43,7 +43,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   MMSA_run('mtfn', 'sims', config_file='./config.json')
   ```
 
-- For more detailed usage, please refer to [this page]().
+- For more detailed usage, please refer to [this page](https://github.com/thuiar/MMSA/wiki/APIs).
 
 ### 1.2 Use Commandline Tool
 
@@ -64,7 +64,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   $ python -m MMSA -d sims -m self_mm -Fa ./Features/Feature-A.pkl --gpu-ids 2
   ```
 
-- For more detailed usage, please refer to [this page]().
+- For more detailed usage, please refer to [this page](https://github.com/thuiar/MMSA/wiki/Command-Line-Arguments).
 
 ### 1.3 Clone & Edit the Code
 
@@ -84,7 +84,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   $ pip uninstall MMSA
   $ pip install .
   ```
-- If you'd rather run the code without installation(like in v_1.0), please refer to [this page]().
+- If you'd rather run the code without installation(like in v_1.0), please refer to [this page](https://github.com/thuiar/MMSA/wiki/Run-Code-without-Installation).
 
 ## 2. Datasets
 
