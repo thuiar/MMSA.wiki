@@ -72,7 +72,7 @@ MMSA is a unified framework for Multimodal Sentiment Analysis.
   ```bash
   $ git clone https://github.com/thuiar/MMSA
   ```
-- Edit the codes to your needs. Add a new model or alter the configs, etc.
+- Edit the codes to your needs. See [this page](https://github.com/thuiar/MMSA/wiki/Code-Structure) for a basic review of our code structure.
 - After editing, run the following commands:
   ```bash
   $ cd MMSA-master # make sure you're in the top directory
