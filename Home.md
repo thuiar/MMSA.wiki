@@ -156,11 +156,10 @@ Baseline results are reported in [results/result-stat.md](results/result-stat.md
 
 ## 5. Citation
 
-- [CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotations of Modality](https://www.aclweb.org/anthology/2020.acl-main.343/)
-- [Learning Modality-Specific Representations with Self-Supervised Multi-Task Learning for Multimodal Sentiment Analysis](https://arxiv.org/abs/2102.04830)
-- [M-SENA: An Integrated Platform for Multimodal Sentiment Analysis]()
+- **v_1.0**: [CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotations of Modality](https://www.aclweb.org/anthology/2020.acl-main.343/)
+- **v_2.0**: [M-SENA: An Integrated Platform for Multimodal Sentiment Analysis]()
 
-Please cite our paper if you find our work useful for your research:
+Please cite our paper if you find our work useful:
 
 ```
 @inproceedings{yu2020ch,
@@ -173,13 +172,10 @@ Please cite our paper if you find our work useful for your research:
 ```
 
 ```
-@inproceedings{yu2021learning,
-  title={Learning Modality-Specific Representations with Self-Supervised Multi-Task Learning for Multimodal Sentiment Analysis},
-  author={Yu, Wenmeng and Xu, Hua and Yuan, Ziqi and Wu, Jiele},
-  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-  volume={35},
-  number={12},
-  pages={10790--10797},
-  year={2021}
+@article{mao2022m,
+  title={M-SENA: An Integrated Platform for Multimodal Sentiment Analysis},
+  author={Mao, Huisheng and Yuan, Ziqi and Xu, Hua and Yu, Wenmeng and Liu, Yihe and Gao, Kai},
+  journal={arXiv preprint arXiv:2203.12441},
+  year={2022}
 }
 ```
