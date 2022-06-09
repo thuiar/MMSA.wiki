@@ -16,12 +16,12 @@ def MMSA_run(
 ```
 
 **Args:**
-- `model_name`*(required)*: Name of MSA model, see [Supported Models]() for details.
-- `dataset_name`*(required)*: Name of MSA dataset, see [Supported Datasets]() for details.
-- `config_file`: Path to config file. Default config files will be used if not specified. See [Config Files]() for details.
+- `model_name`*(required)*: Name of MSA model, see [Supported Models](https://github.com/thuiar/MMSA/wiki#3-supported-msa-models) for details.
+- `dataset_name`*(required)*: Name of MSA dataset, see [Supported Datasets](https://github.com/thuiar/MMSA/wiki#2-datasets) for details.
+- `config_file`: Path to config file. Default config files will be used if not specified. See [Config Files](https://github.com/thuiar/MMSA/wiki/Config-Files) for details.
 - `config`: Config in the format of Python dict. Used to override arguments in `config_file`. Ignored in tune mode.
 - `seeds`: List of seeds. Default: `[1111, 1112, 1113, 1114, 1115]`
-- `is_tune`: Tuning mode switch. See [Tuning Mode]() for details. Default: `False`
+- `is_tune`: Tuning mode switch. See [Tuning Mode](https://github.com/thuiar/MMSA/wiki/Tuning-Mode) for details. Default: `False`
 - `tune_times`: # Sets of hyper parameters to tune. Default: `50`
 - `feature_T`: Path to text feature file. Provide an empty string to use default BERT features. Default: `""`
 - `feature_A`: Path to audio feature file. Provide an empty string to use default features provided by dataset creators. Default: `""`
