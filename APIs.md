@@ -1,6 +1,6 @@
 ## 1. MMSA_run
 
-The `MMSA_run` function is the main function of this project. It runs MSA experiments on datasets and models specified in the parameters.
+This is the main function of this project. It runs MSA experiments on datasets and models specified in the parameters.
 
 **Definition:**
 
@@ -46,7 +46,7 @@ MMSA_run('mult', 'mosi', is_tune=True, seeds=[1111])
 
 ## 2. get_config_regression
 
-The `get_config_regression` function retrieves config dict from a config file, so that it can be printed or altered easily.
+Retrieves config dict of given dataset and model from a config file, so that it can be viewed or altered easily.
 
 **Definition:**
 ```python
@@ -59,7 +59,7 @@ def get_config_regression(
 
 - model_name*(required)*: Name of model.
 - dataset_name*(required)*: Name of dataset.
-- config_file: Path to config file, if given an empty string, will use default config file.
+- config_file: Path to config file, if given an empty string, will use default config file. Default: `""`
 
 **Returns:**
 
@@ -81,4 +81,42 @@ config['conv1d_kernel_size_v'] = 3
 print(config)
 # run with altered config
 MMSA_run('mult', 'sims', config=config)
+```
+
+## 3. get_config_tune
+
+Get the tuning config of given dataset and model from a config file. If `random_choice` is `True`, the returning config will contain only one set of randomly selected parameters. 
+
+**Definition:**
+
+```python
+def get_config_tune(
+    model_name: str, dataset_name: str, config_file: str = "",
+    random_choice: bool = True
+) -> dict
+```
+
+**Args:**
+
+- model_name*(required)*: Name of model.
+- dataset_name*(required)*: Name of dataset.
+- config_file: Path to config file, if given an empty string, will use default tuning config file. Default: `""`
+- random_choice: If True, will randomly select one parameter for each of the tuning parameters. Default: `True`
+
+**Returns:**
+
+Config of the given dataset and model in the format of Python dict.
+
+**Example Usage:**
+
+```python
+from MMSA import get_config_tune, MMSA_run
+
+# get default tuning parameters of misa on mosi
+config = get_config_tune('misa', 'mosi', random_choice=False)
+print(config)
+
+# random select one set of default tuning parameters and run
+config = get_config_tune('misa', 'mosi')
+MMSA_run('misa', 'mosi', config=config)
 ```
