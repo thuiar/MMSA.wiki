@@ -120,3 +120,71 @@ print(config)
 config = get_config_tune('misa', 'mosi')
 MMSA_run('misa', 'mosi', config=config)
 ```
+
+## 4. get_config_all
+
+Get all default configs. This function is used to export default config file. 
+
+**Definition:**
+
+```python
+def get_config_all(config_file: str) -> dict
+```
+
+**Args:**
+
+- config_file: "regression" or "tune".
+
+**Returns:**
+
+Default regression or tuning config for all models in the format of Python dict.
+
+**Example Usage:**
+
+```python
+from MMSA import get_config_all
+
+# get default regression config and dump to file
+config = get_config_all("regression")
+with open("./config.json", "w") as f:
+    json.dump(config, f)
+```
+
+## 5. get_citations (WIP)
+
+Get paper titles and citations for models and datasets.
+
+**Definition:**
+
+```python
+def get_citations() -> dict
+```
+
+**Returns:**
+
+```
+cites: {
+    models: {
+        tfn: {
+            title: "xxx",
+            paper_url: "xxx",
+            citation: "xxx",
+            description: "xxx"
+        },
+        ...
+    },
+    datasets: {
+        ...
+    },
+}
+```
+
+**Example Usage:**
+
+```python
+from MMSA import get_citations
+
+# get citations of MOSI dataset
+citations = get_citations()
+print(citations["mosi"])
+```
