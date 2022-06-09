@@ -15,7 +15,7 @@ def MMSA_run(
 )
 ```
 
-**Parameters:**
+**Args:**
 - `model_name`*(required)*: Name of MSA model, see [Supported Models]() for details.
 - `dataset_name`*(required)*: Name of MSA dataset, see [Supported Datasets]() for details.
 - `config_file`: Path to config file. Default config files will be used if not specified. See [Config Files]() for details.
@@ -46,4 +46,39 @@ MMSA_run('mult', 'mosi', is_tune=True, seeds=[1111])
 
 ## 2. get_config_regression
 
-The `get_config_regression` function retrieves config from a config file
+The `get_config_regression` function retrieves config dict from a config file, so that it can be printed or altered easily.
+
+**Definition:**
+```python
+def get_config_regression(
+    model_name: str, dataset_name: str, config_file: str = ""
+) -> dict:
+```
+
+**Args:**
+
+- model_name*(required)*: Name of model.
+- dataset_name*(required)*: Name of dataset.
+- config_file: Path to config file, if given an empty string, will use default config file.
+
+**Returns:**
+
+Config of the given dataset and model in the format of Python dict.
+
+**Example Usage:**
+
+```python
+from MMSA import MMSA_run, get_config_regression
+
+# get default config of mult on sims
+config = get_config_regression('mult', 'sims')
+# alter the default config
+config['nlevels'] = 4
+config['conv1d_kernel_size_l'] = 3
+config['conv1d_kernel_size_a'] = 3
+config['conv1d_kernel_size_v'] = 3
+# check config
+print(config)
+# run with altered config
+MMSA_run('mult', 'sims', config=config)
+```
